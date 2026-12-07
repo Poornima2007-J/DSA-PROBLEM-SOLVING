@@ -1,34 +1,26 @@
 class Solution {
     public List<List<Integer>> subsetsWithDup(int[] nums) {
-
-        List<List<Integer>> list = new ArrayList<>();
-
         Arrays.sort(nums);
-
-        backtrack(list, new ArrayList<>(), nums, 0);
-
-        return list;
+        List<List<Integer>> ans=new ArrayList<>();
+    
+        backtrack(nums,0,new ArrayList<>(),ans);
+        return ans;
+        
     }
-
-    private void backtrack(List<List<Integer>> list,
-                            List<Integer> tempList,
-                            int[] nums,
-                            int start) {
-
-        list.add(new ArrayList<>(tempList));
-
-        for (int i = start; i < nums.length; i++) {
-
-           
-            if (i > start && nums[i] == nums[i - 1]) {
-                continue;
-            }
-
-            tempList.add(nums[i]);
-
-            backtrack(list, tempList, nums, i + 1);
-
-            tempList.remove(tempList.size() - 1);
+    static void backtrack(int[] nums,int i,List<Integer> curr,List<List<Integer>> ans){
+        if(i==nums.length){
+            ans.add(new ArrayList<>(curr));
+            return;
         }
+
+        curr.add(nums[i]);
+        backtrack(nums,i+1,curr,ans);
+        curr.remove(curr.size()-1);
+
+        while(i+1<nums.length && nums[i]==nums[i+1]){
+            i++;
+        }
+        backtrack(nums,i+1,curr,ans);
+        
     }
 }
