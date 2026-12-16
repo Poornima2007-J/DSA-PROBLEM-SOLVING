@@ -1,26 +1,26 @@
+import java.util.HashMap;
+
 class Solution {
-    public int atMost(int[] nums,int goal){
-        int l=0;
-        int sum=0;
-        int count=0;
-          if (goal < 0) {
-            return 0;
-        }
-        for(int r=0;r<nums.length;r++){
-           sum+=(nums[r]%2);
-            while(sum>goal){
-                sum-=(nums[l]%2);
-                l++;
+    public int numberOfSubarrays(int[] nums, int k) {
+        HashMap<Integer, Integer> map = new HashMap<>();
+        map.put(0, 1); 
+        
+        int oddCount = 0; 
+        int totalSubarrays = 0;
+        
+        for (int i = 0; i < nums.length; i++) {
+           
+            oddCount += nums[i] % 2;
+            
+            int required=oddCount-k;
+            if (map.containsKey(required)) {
+                totalSubarrays += map.get(required);
             }
             
-            if(sum<=goal){
-                count+=r-l+1;
-            }
+           
+            map.put(oddCount, map.getOrDefault(oddCount, 0) + 1);
         }
-        return count;
-       
-    }
-    public int numberOfSubarrays(int[] nums, int goal) {
-        return atMost(nums,goal)-atMost(nums,goal-1);
+        
+        return totalSubarrays;
     }
 }
