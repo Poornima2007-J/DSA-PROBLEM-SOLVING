@@ -1,23 +1,27 @@
+import java.util.ArrayList;
+import java.util.List;
+
 class Solution {
     public List<Integer> findClosestElements(int[] arr, int k, int x) {
-        int left = 0;
-        int right = arr.length - 1;
+        int low = 0;
+        int high = arr.length - k;
 
-        while (right - left + 1 > k) {
-         
-            if (Math.abs(arr[left] - x) > Math.abs(arr[right] - x)) {
-                left++;  
+        while (low < high) {
+            int mid = low + (high - low) / 2;
+
+           
+            if (x - arr[mid] > arr[mid + k] - x) {
+                low = mid + 1;
             } else {
-                right--; 
+                high = mid;  
             }
         }
 
-       
-        List<Integer> res = new ArrayList<>();
-        for (int i = left; i <= right; i++) {
-            res.add(arr[i]);
+     
+        List<Integer> result = new ArrayList<>();
+        for (int i = low; i < low + k; i++) {
+            result.add(arr[i]);
         }
-
-        return res;
+        return result;
     }
 }
